@@ -23,6 +23,15 @@
             margin-top: 10px;
             font-weight: bold;
         }
+        #error-message {
+            color: #b91c1c;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .small-print {
+            font-size: 0.9em;
+            color: #777;
+        }
     </style>
 </head>
 <body>
@@ -38,11 +47,13 @@
         <h2>Option 2: Upload a file</h2>
         <div id="drop-zone">
             <p>Drag and drop a file here, or click to choose one</p>
+            <p class="small-print">Accepts: PDF, PowerPoint (.pptx), Word (.docx), Text (.txt)</p>
             <p id="file-name"></p>
         </div>
-        <input type="file" name="file_input" id="file-input" hidden>
+        <input type="file" name="file_input" id="file-input"
+               accept=".pdf,.pptx,.docx,.txt" hidden>
+        <p id="error-message"></p>
 
-        <br>
         <button type="submit">Generate Revision Material</button>
 
     </form>
@@ -51,11 +62,31 @@
         const dropZone = document.getElementById("drop-zone");
         const fileInput = document.getElementById("file-input");
         const fileName = document.getElementById("file-name");
+        const errorMessage = document.getElementById("error-message");
+
+        const allowedExtensions = [".pdf", ".pptx", ".docx", ".txt"];
+
+        // Check the file type and show either its name or an error
+        function checkFile(file) {
+            const name = file.name.toLowerCase();
+            const isAllowed = allowedExtensions.some((ext) => name.endsWith(ext));
+
+            if (isAllowed) {
+                errorMessage.textContent = "";
+                fileName.textContent = "Selected: " + file.name;
+                return true;
+            }
+
+            fileInput.value = "";
+            fileName.textContent = "";
+            errorMessage.textContent =
+                "Sorry, that file type isn't supported. Please use PDF, PPTX, DOCX or TXT.";
+            return false;
+        }
 
         // Clicking the zone opens the normal file picker
         dropZone.addEventListener("click", () => fileInput.click());
 
-        // Highlight the zone when a file is dragged over it
         dropZone.addEventListener("dragover", (e) => {
             e.preventDefault();
             dropZone.classList.add("dragover");
@@ -65,22 +96,22 @@
             dropZone.classList.remove("dragover");
         });
 
-        // When a file is dropped, hand it to the hidden file input
+        // When a file is dropped, check it, then hand it to the hidden input
         dropZone.addEventListener("drop", (e) => {
             e.preventDefault();
             dropZone.classList.remove("dragover");
-            fileInput.files = e.dataTransfer.files;
-            showFileName();
+            const file = e.dataTransfer.files[0];
+            if (file && checkFile(file)) {
+                                fileInput.files = e.dataTransfer.files;
+            }
         });
 
-        // Also show the name if they used the click-to-choose route
-        fileInput.addEventListener("change", showFileName);
-
-        function showFileName() {
+        // Same check when they use the click-to-choose route
+        fileInput.addEventListener("change", () => {
             if (fileInput.files.length > 0) {
-                fileName.textContent = "Selected: " + fileInput.files[0].name;
+                checkFile(fileInput.files[0]);
             }
-        }
+        });
     </script>
 </body>
 </html>
