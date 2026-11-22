@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Revision Tool</title>
+    <style>
+        #drop-zone {
+            border: 3px dashed #999;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            max-width: 460px;
+            cursor: pointer;
+            color: #555;
+        }
+        #drop-zone.dragover {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+        #file-name {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Revision Tool</h1>
+    <p>Upload your notes or paste your text below to get started.</p>
+
+    <form action="/revise" method="POST" enctype="multipart/form-data">
+
+        <h2>Option 1: Paste your notes</h2>
+        <textarea name="text_input" rows="10" cols="60"
+                  placeholder="Paste your notes here..."></textarea>
+
+        <h2>Option 2: Upload a file</h2>
+        <div id="drop-zone">
+            <p>Drag and drop a file here, or click to choose one</p>
+            <p id="file-name"></p>
+        </div>
+        <input type="file" name="file_input" id="file-input" hidden>
+
+        <br>
+        <button type="submit">Generate Revision Material</button>
+
+    </form>
+
+    <script>
+        const dropZone = document.getElementById("drop-zone");
+        const fileInput = document.getElementById("file-input");
+        const fileName = document.getElementById("file-name");
+
+        // Clicking the zone opens the normal file picker
+        dropZone.addEventListener("click", () => fileInput.click());
+
+        // Highlight the zone when a file is dragged over it
+        dropZone.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            dropZone.classList.add("dragover");
+        });
+
+        dropZone.addEventListener("dragleave", () => {
+            dropZone.classList.remove("dragover");
+        });
+
+        // When a file is dropped, hand it to the hidden file input
+        dropZone.addEventListener("drop", (e) => {
+            e.preventDefault();
+            dropZone.classList.remove("dragover");
+            fileInput.files = e.dataTransfer.files;
+            showFileName();
+        });
+
+        // Also show the name if they used the click-to-choose route
+        fileInput.addEventListener("change", showFileName);
+
+        function showFileName() {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = "Selected: " + fileInput.files[0].name;
+            }
+        }
+    </script>
+</body>
+</html>
