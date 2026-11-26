@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Revision Material</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+        .revision-output {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 24px 32px;
+        }
+        .revision-output:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 4px;
+        }
+        .revision-output h2 {
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+        .revision-output h3 {
+            margin-top: 1.4em;
+            font-size: 1.15em;
+            color: #1e293b;
+        }
+        .revision-output ul {
+            padding-left: 22px;
+        }
+        .revision-output li {
+            margin-bottom: 4px;
+        }
+        .revision-output table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+        }
+        .revision-output th, .revision-output td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .revision-output th {
+            background: #eef2f7;
+        }
+        .edit-hint {
+            font-size: 0.85em;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        .error-box {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            border-radius: 8px;
+            padding: 24px;
+            color: #b91c1c;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Revision Material</h1>
+
+    {% if error %}
+        <div class="error-box">
+            <strong>Something went wrong:</strong><br>
+            {{ error }}
+        </div>
+    {% elif revision_html %}
+        <p class="edit-hint">Click inside the box below to edit it or add your own notes.</p>
+        <div class="revision-output" contenteditable="true">{{ revision_html | safe }}</div>
+    {% endif %}
+
+    <a href="/">← Upload another file</a>
+</body>
+</html>
