@@ -82,7 +82,12 @@
         <p class="edit-hint">Click inside the box below to edit it or add your own notes.</p>
         <div class="revision-output" contenteditable="true">{{ revision_html | safe }}</div>
     {% endif %}
-
+{% if revision_html %}
+<form method="POST" action="/quiz">
+    <input type="hidden" name="notes" value="{{ notes }}">
+    <button type="submit" style="margin-bottom:12px;padding:10px 24px;background:#0f6e56;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer;font-weight:bold;">Test me on this</button>
+</form>
+{% endif %}
     <a href="/">← Upload another file</a>
 </body>
 </html>

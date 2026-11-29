@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - AI Revision Tool</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; color: #222; }
+        h1 { color: #0f6e56; }
+        .question-box { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .question-box h3 { margin-top: 0; }
+        label { display: block; padding: 8px 12px; margin: 4px 0; border-radius: 6px; cursor: pointer; }
+        label:hover { background: #e1f5ee; }
+        input[type="radio"] { margin-right: 8px; }
+        button { background: #0f6e56; color: #fff; border: none; padding: 12px 32px; border-radius: 6px; font-size: 16px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #085041; }
+        a { color: #0f6e56; }
+    </style>
+</head>
+<body>
+    <h1>Quiz Time</h1>
+    <p>Answer all 5 questions, then hit Submit to see your score.</p>
+
+    <form method="POST" action="/submit-quiz">
+               {% for q in questions %}
+        {% set qnum = loop.index0 %}
+        <div class="question-box">
+            <h3>Q{{ loop.index }}: {{ q.question }}</h3>
+            {% for option in q.options %}
+            <label>
+                <input type="radio" name="q{{ qnum }}" value="{{ option[0] }}" required>
+                {{ option }}
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit">Submit Answers</button>
+    </form>
+
+    <br>
+    <a href="/">Back to upload</a>
+</body>
+</html>
